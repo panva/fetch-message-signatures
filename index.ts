@@ -3770,6 +3770,8 @@ function parseTargetUri(target: string): URL {
 interface TargetUriDerivation {
   /** The target URI with any fragment removed. */
   readonly target: string
+  /** The first query delimiter offset, or -1 if the target has no query. */
+  readonly queryStart: number
   /** The parsed target URI, used for the components that need its normalized parts. */
   readonly url: URL
   /** Encoded query parameter values indexed by encoded name, built on first `@query-param` use. */
@@ -3847,7 +3849,7 @@ function deriveTargetUri(
   let derived = derivations.get(request)
   if (derived === undefined) {
     const target = getTargetUri(request)
-    derived = { target, url: parseTargetUri(target) }
+    derived = { target, queryStart: target.indexOf('?'), url: parseTargetUri(target) }
     derivations.set(request, derived)
   }
   return derived
@@ -3876,8 +3878,8 @@ function formPercentEncode(value: string): string {
  */
 function deriveQueryParameter(derived: TargetUriDerivation, encodedName: string): string {
   if (derived.queryParameters === undefined) {
-    const queryStart = derived.target.indexOf('?')
-    const query = queryStart === -1 ? '' : derived.target.slice(queryStart)
+    const { target, queryStart } = derived
+    const query = queryStart === -1 ? '' : target.slice(queryStart)
     const parameters = new Map<string, string[]>()
     for (const [name, value] of new URLSearchParams(query)) {
       const encoded = formPercentEncode(name)
@@ -3921,8 +3923,7 @@ function deriveRequestComponentValue(
   derivations: BaseDerivations,
 ): string {
   const derived = deriveTargetUri(request, derivations.targetUris)
-  const { target, url } = derived
-  const queryStart = target.indexOf('?')
+  const { target, url, queryStart } = derived
   switch (identifier.name) {
     case '@method':
       return request.method
