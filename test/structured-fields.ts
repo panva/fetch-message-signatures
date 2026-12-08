@@ -155,6 +155,18 @@ function summarize(value: unknown): string {
   return JSON.stringify(value) ?? String(value)
 }
 
+describe('parsing Structured Field negative zero', () => {
+  for (const [type, input, expected] of [
+    ['Integer', '-0', 0],
+    ['Decimal', '-0.0', { type: 'decimal', value: 0 }],
+    ['Date', '@-0', { type: 'date', value: 0 }],
+  ] as const) {
+    it(`normalizes negative zero in a Structured Field ${type}`, () => {
+      assert.deepEqual(parseStructuredField(input, 'item').value, expected)
+    })
+  }
+})
+
 describe('httpwg structured-field-tests corpus', () => {
   const skipped = new Set<string>()
 

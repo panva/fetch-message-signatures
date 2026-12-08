@@ -1926,14 +1926,14 @@ function parseNumber(state: ParseState): SfBareItem {
       fail('Invalid Structured Field Decimal')
     }
     const value = Number(state.input.slice(start, state.index)) * sign
-    return { kind: 'decimal', value }
+    return { kind: 'decimal', value: value === 0 ? 0 : value }
   }
 
   if (integerDigits > 15) {
     fail('Structured Field Integer is out of range')
   }
   const value = Number(state.input.slice(start, state.index)) * sign
-  return { kind: 'integer', value }
+  return { kind: 'integer', value: value === 0 ? 0 : value }
 }
 
 /** Parses an RFC 9651 String, resolving the two permitted escape sequences. */
