@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.0.0](https://github.com/panva/fetch-message-signatures/compare/v0.1.2...v1.0.0) (2026-12-08)
+
+### Fixes
+
+* cache the request-target query offset ([2296891](https://github.com/panva/fetch-message-signatures/commit/22968918e86a3efd6da1f947af8ef528fe275a9d))
+* normalize negative zero in structured fields ([14fe4a4](https://github.com/panva/fetch-message-signatures/commit/14fe4a464ac05042410c4865667def65d7a02067))
+
 ## [0.1.2](https://github.com/panva/fetch-message-signatures/compare/v0.1.1...v0.1.2) (2026-10-25)
 
 ### Features
